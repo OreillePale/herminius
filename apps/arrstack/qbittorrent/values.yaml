@@ -29,19 +29,20 @@ addons:
             name: protonvpn-wireguard
             key: WIREGUARD_PRIVATE_KEY
       SERVER_COUNTRIES: Switzerland
+
       # --- killswitch / firewall ---
       FIREWALL: "on"
-      # let the cluster (Service/Ingress, kubelet probes) reach the WebUI
       FIREWALL_INPUT_PORTS: "8080"
-      # allow traffic to pod + service CIDRs (k3s defaults; adjust to your cluster)
       FIREWALL_OUTBOUND_SUBNETS: "10.42.0.0/16,10.43.0.0/16"
+
       # --- ProtonVPN port forwarding ---
       VPN_PORT_FORWARDING: "on"
       PORT_FORWARD_ONLY: "on"
+
       # requires "Bypass authentication for clients on localhost" in qBittorrent
       VPN_PORT_FORWARDING_UP_COMMAND: >-
         /bin/sh -c 'wget -O- --retry-connrefused
-        --post-data "json={\"listen_port\":{{PORTS}}}"
+        --post-data "json={\"listen_port\":{{ "{{PORTS}}" }}}"
         http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
 
 persistence:
