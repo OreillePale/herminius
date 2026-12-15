@@ -45,11 +45,11 @@ addons:
       PORT_FORWARD_ONLY: "on"
 
       # requires "Bypass authentication for clients on localhost" in qBittorrent.
-      # The placeholder is escaped for two template passes: the first renders
-      # {{ `{{PORTS}}` }}, the second renders the literal {{PORTS}} for Gluetun.
+      # Reads the forwarded port from Gluetun's status file, so there is no
+      # {{ }} placeholder for Helm to evaluate.
       VPN_PORT_FORWARDING_UP_COMMAND: >-
         /bin/sh -c 'wget -O- --retry-connrefused
-        --post-data "json={\"listen_port\":{{ "{{ `{{PORTS}}` }}" }}}"
+        --post-data "json={\"listen_port\":$(cat /tmp/gluetun/forwarded_port)}"
         http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
 
 persistence:
