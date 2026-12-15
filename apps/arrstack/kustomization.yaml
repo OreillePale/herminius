@@ -4,7 +4,8 @@ resources:
   - radarr.yaml
   - sonarr.yaml
   - prowlarr.yaml
-  - qbittorrent.yaml
+  #- qbittorrent.yaml
+  - qbittorrent/
   - bazarr.yaml
   - seerr.yaml
   - seerr-secret.yaml
