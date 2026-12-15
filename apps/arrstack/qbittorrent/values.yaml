@@ -32,7 +32,11 @@ addons:
 
       # --- killswitch / firewall ---
       FIREWALL: "on"
+
+      # let the cluster (Service/Ingress, kubelet probes) reach the WebUI
       FIREWALL_INPUT_PORTS: "8080"
+
+      # allow traffic to pod + service CIDRs (k3s defaults; adjust to your cluster)
       FIREWALL_OUTBOUND_SUBNETS: "10.42.0.0/16,10.43.0.0/16"
 
       # --- ProtonVPN port forwarding ---
