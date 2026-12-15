@@ -1,0 +1,16 @@
+settings:
+  # Synchronize secrets every 5 minutes
+  bwSecretsManagerRefreshInterval: 300
+
+  # US or EU
+  cloudRegion: EU
+
+  # Only needed for self-hosted Bitwarden
+  bwApiUrlOverride: ""
+  bwIdentityUrlOverride: ""
+
+  kubernetesClusterDomain: cluster.local
+  replicas: 1
+
+containers:
+  enableSeccompProfileRuntimeDefault: true
