@@ -1,0 +1,6 @@
+helmCharts:
+  - name: qbittorrent
+    version: 14.2.1
+    repo: https://k8s-home-lab.github.io/helm-charts/
+    namespace: arrstack
+    valuesFile: values.yaml
