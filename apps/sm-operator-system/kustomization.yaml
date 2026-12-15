@@ -1,0 +1,8 @@
+helmCharts:
+  - name: sm-operator
+    repo: https://charts.bitwarden.com/
+    version: 2.5.10
+    releaseName: sm-operator
+    namespace: sm-operator-system
+    valuesFile: values.yaml
+    includeCRDs: true
