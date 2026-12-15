@@ -26,6 +26,7 @@ spec:
           - app: metrics
           - app: adventea
           - app: trilium
+          - app: sm-operator-system
 
   template:
     metadata:
