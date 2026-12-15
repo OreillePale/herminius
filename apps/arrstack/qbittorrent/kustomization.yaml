@@ -3,6 +3,7 @@ resources:
 
 helmCharts:
   - name: qbittorrent
+    releaseName: qbittorrent
     version: 14.2.1
     repo: https://k8s-home-lab.github.io/helm-charts/
     namespace: arrstack
