@@ -45,11 +45,11 @@ addons:
       PORT_FORWARD_ONLY: "on"
 
       # requires "Bypass authentication for clients on localhost" in qBittorrent.
-      # {{ `{{PORTS}}` }} is a Go raw string: the chart's tpl pass renders it to the
-      # literal {{PORTS}}, which Gluetun then substitutes with the forwarded port.
+      # The placeholder is escaped for two template passes: the first renders
+      # {{ `{{PORTS}}` }}, the second renders the literal {{PORTS}} for Gluetun.
       VPN_PORT_FORWARDING_UP_COMMAND: >-
         /bin/sh -c 'wget -O- --retry-connrefused
-        --post-data "json={\"listen_port\":{{ `{{PORTS}}` }}}"
+        --post-data "json={\"listen_port\":{{ "{{ `{{PORTS}}` }}" }}}"
         http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
 
 persistence:
