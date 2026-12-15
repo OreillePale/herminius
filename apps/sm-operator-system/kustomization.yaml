@@ -1,7 +1,7 @@
 helmCharts:
   - name: sm-operator
     repo: https://charts.bitwarden.com/
-    version: 2.1.0
+    version: 2.0.3
     releaseName: sm-operator
     namespace: sm-operator-system
     valuesFile: values.yaml
