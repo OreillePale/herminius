@@ -1,3 +1,8 @@
+dnsConfig:
+  options:
+    - name: ndots
+      value: "1"
+
 podSecurityContext:
   fsGroup: 1000
   fsGroupChangePolicy: "OnRootMismatch"
