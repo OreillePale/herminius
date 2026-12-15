@@ -1,0 +1,22 @@
+- op: add
+  path: /spec/template/spec/initContainers
+  value: []
+
+- op: move
+  from: /spec/template/spec/containers/1
+  path: /spec/template/spec/initContainers/0
+
+- op: add
+  path: /spec/template/spec/initContainers/0/restartPolicy
+  value: Always
+
+- op: add
+  path: /spec/template/spec/initContainers/0/startupProbe
+  value:
+    exec:
+      command:
+        - /gluetun-entrypoint
+        - healthcheck
+    periodSeconds: 5
+    timeoutSeconds: 5
+    failureThreshold: 60
