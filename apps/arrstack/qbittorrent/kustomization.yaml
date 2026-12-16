@@ -7,3 +7,4 @@ helmCharts:
     repo: oci://ghcr.io/bjw-s-labs/helm
     namespace: arrstack
     valuesFile: values2.yaml
+    releaseName: qbittorrent
