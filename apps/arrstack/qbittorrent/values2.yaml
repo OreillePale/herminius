@@ -8,9 +8,10 @@ defaultPodOptions:
     fsGroupChangePolicy: OnRootMismatch
 
 controllers:
-  qbittorrent:
+  main:
     type: deployment
     strategy: Recreate
+    controller: qbittorrent
 
     annotations:
       reloader.stakater.com/auto: "true"
