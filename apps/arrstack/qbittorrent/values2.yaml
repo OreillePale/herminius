@@ -6,6 +6,13 @@ defaultPodOptions:
     fsGroup: 1000
     fsGroupChangePolicy: OnRootMismatch
 
+  # Try dotted names (trackers) as absolute first instead of walking the
+  # cluster search domains through gluetun's resolver
+  dnsConfig:
+    options:
+      - name: ndots
+        value: "1"
+
 controllers:
   qbittorrent:
     type: deployment
