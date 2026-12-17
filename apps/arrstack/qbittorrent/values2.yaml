@@ -1,3 +1,4 @@
+---
 defaultPodOptions:
   automountServiceAccountToken: false
 
@@ -6,10 +7,9 @@ defaultPodOptions:
     fsGroupChangePolicy: OnRootMismatch
 
 controllers:
-  main:
+  qbittorrent:
     type: deployment
     strategy: Recreate
-    controller: qbittorrent
 
     annotations:
       reloader.stakater.com/auto: "true"
@@ -31,8 +31,8 @@ controllers:
           TORRENTING_PORT: "6881"
 
         securityContext:
-          runAsUser: 1000
-          runAsGroup: 1000
+          # runAsUser: 1000
+          # runAsGroup: 1000
           allowPrivilegeEscalation: false
 
       # Gluetun / ProtonVPN
@@ -69,10 +69,9 @@ controllers:
           PORT_FORWARD_ONLY: "on"
 
           # Automatically update qBittorrent listening port
-          VPN_PORT_FORWARDING_UP_COMMAND: >-
-            /bin/sh -c 'wget -O- --retry-connrefused
-            --post-data "json={\"listen_port\":$(cat /tmp/gluetun/forwarded_port)}"
-            http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
+          # {{PORTS}} is substituted by gluetun itself
+          VPN_PORT_FORWARDING_UP_COMMAND: |-
+            /bin/sh -c 'wget -O- --retry-connrefused --post-data "json={\"listen_port\":{{PORTS}}}" http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
 
           TZ: Europe/Zurich
 
@@ -95,6 +94,7 @@ persistence:
 
   # Existing media2 PVC
   downloads:
+    type: persistentVolumeClaim
     existingClaim: media2
     globalMounts:
       - path: /downloads
@@ -104,7 +104,7 @@ persistence:
   gluetun-data:
     type: emptyDir
     advancedMounts:
-      main:
+      qbittorrent:
         gluetun:
           - path: /tmp/gluetun
 
@@ -114,14 +114,14 @@ persistence:
     hostPath: /dev/net/tun
     hostPathType: CharDevice
     advancedMounts:
-      main:
+      qbittorrent:
         gluetun:
           - path: /dev/net/tun
             readOnly: false
 
 service:
   main:
-    controller: main
+    controller: qbittorrent
     type: ClusterIP
     ports:
       http:
