@@ -14,29 +14,14 @@ controllers:
     annotations:
       reloader.stakater.com/auto: "true"
 
-    containers:
-
-      # qBittorrent
-      main:
-        image:
-          repository: lscr.io/linuxserver/qbittorrent
-          tag: "5.3.1"
-          pullPolicy: IfNotPresent
-
-        env:
-          PUID: "1000"
-          PGID: "1000"
-          TZ: Europe/Zurich
-          WEBUI_PORT: "8080"
-          TORRENTING_PORT: "6881"
-
-        securityContext:
-          # runAsUser: 1000
-          # runAsGroup: 1000
-          allowPrivilegeEscalation: false
+    # Native sidecar: starts before the app containers and the pod only
+    # proceeds once its startup probe passes (tunnel up, firewall applied).
+    initContainers:
 
       # Gluetun / ProtonVPN
       gluetun:
+        restartPolicy: Always
+
         image:
           repository: docker.io/qmcgaw/gluetun
           tag: "v3.41.3"
@@ -76,11 +61,51 @@ controllers:
 
           TZ: Europe/Zurich
 
+        probes:
+          # Blocks qBittorrent from starting until the VPN is healthy
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              exec:
+                command:
+                  - /gluetun-entrypoint
+                  - healthcheck
+              periodSeconds: 5
+              timeoutSeconds: 5
+              failureThreshold: 60
+          # qBittorrent (port 8080) is not up yet while gluetun starts
+          liveness:
+            enabled: false
+          readiness:
+            enabled: false
+
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
             add:
               - NET_ADMIN
+
+    containers:
+
+      # qBittorrent
+      main:
+        image:
+          repository: lscr.io/linuxserver/qbittorrent
+          tag: "5.3.1"
+          pullPolicy: IfNotPresent
+
+        env:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: Europe/Zurich
+          WEBUI_PORT: "8080"
+          TORRENTING_PORT: "6881"
+
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
 
       # Keeps qBittorrent's listening port in sync with the forwarded port
       port-sync:
@@ -105,6 +130,14 @@ controllers:
               fi
               sleep 60
             done
+
+        probes:
+          liveness:
+            enabled: false
+          readiness:
+            enabled: false
+          startup:
+            enabled: false
 
         securityContext:
           allowPrivilegeEscalation: false
