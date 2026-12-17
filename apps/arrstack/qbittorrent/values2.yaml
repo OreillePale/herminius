@@ -103,8 +103,8 @@ controllers:
           TORRENTING_PORT: "6881"
 
         securityContext:
-          runAsUser: 1000
-          runAsGroup: 1000
+          # runAsUser: 1000
+          # runAsGroup: 1000
           allowPrivilegeEscalation: false
 
       # Keeps qBittorrent's listening port in sync with the forwarded port
