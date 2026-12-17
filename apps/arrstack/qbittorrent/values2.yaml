@@ -1,5 +1,3 @@
-
----
 defaultPodOptions:
   automountServiceAccountToken: false
 
