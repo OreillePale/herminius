@@ -160,13 +160,14 @@ persistence:
     globalMounts:
       - path: /config
 
-  # Existing media2 PVC
-  downloads:
+  # Existing media2 PVC, mounted at the same path as in Sonarr so the
+  # paths qBittorrent reports are valid in Sonarr (no remote path mapping,
+  # imports can hardlink/move instead of copy). Must match Sonarr's mountPath.
+  media:
     type: persistentVolumeClaim
     existingClaim: media2
     globalMounts:
-      - path: /downloads
-        subPath: downloads
+      - path: /media
 
   # Shared Gluetun status directory
   gluetun-data:
