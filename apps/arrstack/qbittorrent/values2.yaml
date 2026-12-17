@@ -82,6 +82,33 @@ controllers:
             add:
               - NET_ADMIN
 
+      # Keeps qBittorrent's listening port in sync with the forwarded port
+      port-sync:
+        image:
+          repository: docker.io/curlimages/curl
+          tag: "8.11.1"
+          pullPolicy: IfNotPresent
+
+        command:
+          - /bin/sh
+          - -c
+        args:
+          - |-
+            while true; do
+              PORT=$(cat /tmp/gluetun/forwarded_port 2>/dev/null)
+              if [ -n "$PORT" ]; then
+                CURRENT=$(curl -s http://127.0.0.1:8080/api/v2/app/preferences | sed -n 's/.*"listen_port":\([0-9]*\).*/\1/p')
+                if [ "$PORT" != "$CURRENT" ]; then
+                  echo "Updating qBittorrent listen_port: ${CURRENT:-unknown} -> $PORT"
+                  curl -s --data "json={\"listen_port\":$PORT}" http://127.0.0.1:8080/api/v2/app/setPreferences
+                fi
+              fi
+              sleep 60
+            done
+
+        securityContext:
+          allowPrivilegeEscalation: false
+
 persistence:
 
   # qBittorrent configuration PVC
@@ -108,6 +135,9 @@ persistence:
       qbittorrent:
         gluetun:
           - path: /tmp/gluetun
+        port-sync:
+          - path: /tmp/gluetun
+            readOnly: true
 
   # WireGuard TUN device
   dev-tun:
