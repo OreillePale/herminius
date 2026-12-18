@@ -17,7 +17,7 @@ helmCharts:
     valuesFile: telegraf-speedtest.yaml
 
   - name: app-template
-    version: 5.3.0
+    version: 5.4.0
     repo: https://bjw-s-labs.github.io/helm-charts
     namespace: metrics
     releaseName: telegraf-intel-gpu-top
