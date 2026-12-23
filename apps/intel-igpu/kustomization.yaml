@@ -4,7 +4,7 @@ kind: Kustomization
 helmCharts:
   - name: intel-device-plugins-operator
     repo: https://intel.github.io/helm-charts
-    version: 0.37.1
+    version: 0.37.3
     releaseName: device-plugin-operator
     namespace: intel-igpu
     includeCRDs: true
