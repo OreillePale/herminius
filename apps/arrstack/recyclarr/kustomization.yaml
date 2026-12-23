@@ -1,0 +1,10 @@
+resources:
+  - external-secret.yaml
+
+helmCharts:
+  - name: recyclarr
+    releaseName: recyclarr
+    version: 9.2.0
+    repo: oci://ghcr.io/recyclarr/charts/
+    namespace: arrstack
+    valuesFile: values.yaml
