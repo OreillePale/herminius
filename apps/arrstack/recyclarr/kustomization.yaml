@@ -1,5 +1,5 @@
-resources:
-  - external-secret.yaml
+# resources:
+#   - external-secret.yaml
 
 helmCharts:
   - name: recyclarr
