@@ -1,0 +1,25 @@
+apiKey:
+  existingSecret: recyclarr-api-key
+configs:
+  files:
+    # sonarr.yml: |
+    #   sonarr:
+    #     main:
+    #       base_url: http://sonarr:8989
+    #       api_key: !env_var SONARR_API_KEY
+    # radarr.yml: |
+    #   radarr:
+    #     main:
+    #       base_url: http://radarr:7878
+    #       api_key: !env_var RADARR_API_KEY
+settings:
+  content: |
+    server:
+      schedule:
+        cron: 0 4 * * *
+env:
+  - name: TZ
+    value: Europe/Zurich
+# envFrom:
+#   - secretRef:
+#       name: recyclarr-servarr-keys
