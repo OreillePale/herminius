@@ -1,5 +1,7 @@
-apiKey:
-  existingSecret: recyclarr-api-key
+# apiKey:
+#   existingSecret: recyclarr-api-key
+auth:
+  disabled: true
 configs:
   files:
     # sonarr.yml: |
